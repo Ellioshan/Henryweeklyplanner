@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perencana Mingguan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --bg2: #F2EFE9;
+    --bg3: #E8E4DC;
+    --surface: #FFFFFF;
+    --border: #E0DCD4;
+    --text: #1C1A17;
+    --text2: #6B6560;
+    --text3: #A09A93;
+    --accent: #C4713C;
+    --accent-light: #F5E6DA;
+    --shadow: rgba(0,0,0,0.06);
+    --shadow2: rgba(0,0,0,0.12);
+    --cat-work: #3B6EA5;
+    --cat-personal: #4A9B6F;
+    --cat-health: #C4544A;
+    --cat-work-bg: #EAF0F8;
+    --cat-personal-bg: #E8F5EE;
+    --cat-health-bg: #FAE9E8;
+    --prio-low: #4A9B6F;
+    --prio-med: #C49A3C;
+    --prio-high: #C4544A;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --transition: 0.2s ease;
+  }
+
+  [data-theme="dark"] {
+    --bg: #141210;
+    --bg2: #1C1A17;
+    --bg3: #252220;
+    --surface: #1E1C19;
+    --border: #302D29;
+    --text: #F0EDE8;
+    --text2: #9A9590;
+    --text3: #5A5550;
+    --accent: #D4835A;
+    --accent-light: #2A1E15;
+    --shadow: rgba(0,0,0,0.3);
+    --shadow2: rgba(0,0,0,0.5);
+    --cat-work-bg: #1A2535;
+    --cat-personal-bg: #162419;
+    --cat-health-bg: #2A1716;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: background var(--transition), color var(--transition);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 0 var(--border);
+  }
+
+  .header-left {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+
+  .week-label {
+    font-size: 12px;
+    color: var(--text3);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text2);
+    transition: all var(--transition);
+    font-size: 16px;
+  }
+
+  .btn-icon:hover {
+    background: var(--bg3);
+    color: var(--text);
+    border-color: var(--accent);
+  }
+
+  .btn-nav {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+    transition: all var(--transition);
+  }
+
+  .btn-nav:hover {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* ── TOP PANEL ── */
+  .top-panel {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .panel-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .panel-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .panel-label span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .panel-input {
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    resize: none;
+    transition: border-color var(--transition);
+    outline: none;
+    min-height: 70px;
+  }
+
+  .panel-input:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+
+  .panel-input::placeholder { color: var(--text3); }
+
+  /* ── MAIN GRID ── */
+  .main {
+    padding: 20px 24px 40px;
+    overflow-x: auto;
+  }
+
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(160px, 1fr));
+    gap: 12px;
+    min-width: 1120px;
+  }
+
+  /* ── DAY COLUMN ── */
+  .day-col {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow var(--transition);
+  }
+
+  .day-col.drag-over {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-light);
+  }
+
+  .day-header {
+    padding: 14px 12px 10px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+  }
+
+  .day-name {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .day-date {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 3px;
+    font-weight: 500;
+  }
+
+  .day-col.today .day-header {
+    background: var(--accent-light);
+    border-bottom-color: var(--accent);
+  }
+
+  .day-col.today .day-name { color: var(--accent); }
+  .day-col.today .day-date { color: var(--accent); opacity: 0.7; }
+
+  .today-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 20px;
+    margin-left: 6px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+
+  .task-list {
+    padding: 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 80px;
+  }
+
+  /* ── TASK CARD ── */
+  .task-card {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    padding: 9px 10px;
+    cursor: grab;
+    transition: all var(--transition);
+    position: relative;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .task-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    border-radius: 3px 0 0 3px;
+  }
+
+  .task-card.cat-work::before { background: var(--cat-work); }
+  .task-card.cat-personal::before { background: var(--cat-personal); }
+  .task-card.cat-health::before { background: var(--cat-health); }
+
+  .task-card.cat-work { background: var(--cat-work-bg); border-color: transparent; }
+  .task-card.cat-personal { background: var(--cat-personal-bg); border-color: transparent; }
+  .task-card.cat-health { background: var(--cat-health-bg); border-color: transparent; }
+
+  .task-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--shadow2);
+  }
+
+  .task-card.dragging {
+    opacity: 0.4;
+    transform: scale(0.97);
+  }
+
+  .task-card.completed .task-title {
+    text-decoration: line-through;
+    opacity: 0.5;
+  }
+
+  .task-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .task-check {
+    width: 15px;
+    height: 15px;
+    border-radius: 4px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    transition: all var(--transition);
+  }
+
+  .task-check.checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .task-check.checked::after {
+    content: '✓';
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .task-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    flex: 1;
+    word-break: break-word;
+    line-height: 1.35;
+  }
+
+  .task-actions {
+    display: flex;
+    gap: 3px;
+    opacity: 0;
+    transition: opacity var(--transition);
+    flex-shrink: 0;
+  }
+
+  .task-card:hover .task-actions { opacity: 1; }
+
+  .task-action-btn {
+    width: 20px;
+    height: 20px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--text3);
+    transition: all var(--transition);
+    padding: 0;
+  }
+
+  .task-action-btn:hover { background: var(--bg3); color: var(--text); }
+  .task-action-btn.del:hover { color: var(--prio-high); }
+
+  .task-meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    padding-left: 22px;
+    flex-wrap: wrap;
+  }
+
+  .task-time {
+    font-size: 11px;
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .prio-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .prio-low { background: var(--prio-low); }
+  .prio-medium { background: var(--prio-med); }
+  .prio-high { background: var(--prio-high); }
+
+  .prio-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+
+  .prio-label.prio-low { color: var(--prio-low); }
+  .prio-label.prio-medium { color: var(--prio-med); }
+  .prio-label.prio-high { color: var(--prio-high); }
+
+  /* ── ADD TASK BUTTON ── */
+  .add-task-btn {
+    margin: 4px 10px 10px;
+    padding: 7px 10px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--text3);
+    width: calc(100% - 20px);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all var(--transition);
+  }
+
+  .add-task-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(3px);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 20px 60px var(--shadow2);
+    transform: translateY(10px);
+    transition: transform 0.2s ease;
+  }
+
+  .modal-overlay.active .modal { transform: translateY(0); }
+
+  .modal-title {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 22px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 6px;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg2);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color var(--transition);
+  }
+
+  .form-input:focus { border-color: var(--accent); background: var(--surface); }
+  .form-input::placeholder { color: var(--text3); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .cat-select, .prio-select {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 28px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23999' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .btn-primary {
+    flex: 1;
+    padding: 11px 20px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity var(--transition);
+  }
+
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-secondary {
+    padding: 11px 20px;
+    background: var(--bg3);
+    color: var(--text2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+
+  .btn-secondary:hover { background: var(--bg2); }
+
+  /* ── PRINT ── */
+  @media print {
+    .header, .top-panel, .add-task-btn, .task-actions, .btn-icon, .btn-nav { display: none !important; }
+    .main { padding: 0; }
+    .week-grid { min-width: unset; grid-template-columns: repeat(7, 1fr); }
+    body { background: white; color: black; }
+    .day-col { border: 1px solid #ddd; break-inside: avoid; }
+    .task-card { break-inside: avoid; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .top-panel { grid-template-columns: 1fr; }
+    .header { padding: 0 16px; }
+    .main { padding: 16px; }
+    .week-grid { grid-template-columns: repeat(7, minmax(140px, 1fr)); gap: 8px; }
+  }
+
+  @media (max-width: 600px) {
+    .logo { font-size: 16px; }
+    .week-label { display: none; }
+    .header-right .btn-nav { display: none; }
+  }
+
+  /* ── EMPTY STATE ── */
+  .empty-hint {
+    text-align: center;
+    color: var(--text3);
+    font-size: 11px;
+    padding: 10px 8px;
+    line-height: 1.6;
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--text);
+    color: var(--bg);
+    padding: 10px 20px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 300;
+    transition: transform 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+  /* ── TASK COUNT ── */
+  .day-task-count {
+    font-size: 11px;
+    color: var(--text3);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* animations */
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .task-card { animation: slideIn 0.15s ease; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-left">
+    <div class="logo">Minggu Ini</div>
+    <div class="week-label" id="weekRange"></div>
+  </div>
+  <div class="header-right">
+    <button class="btn-nav" onclick="goWeek(-1)">← Sebelumnya</button>
+    <button class="btn-nav" onclick="goWeek(0)">Hari Ini</button>
+    <button class="btn-nav" onclick="goWeek(1)">Selanjutnya →</button>
+    <button class="btn-icon" onclick="printPlan()" title="Cetak / Simpan PDF">🖨️</button>
+    <button class="btn-icon" id="themeBtn" onclick="toggleTheme()" title="Ganti Tema">🌙</button>
+  </div>
+</header>
+
+<!-- TOP PANEL -->
+<div class="top-panel" id="topPanel">
+  <div class="panel-section">
+    <div class="panel-label"><span></span>Fokus Utama Minggu Ini</div>
+    <textarea class="panel-input" id="weekFocus" placeholder="Apa yang paling penting minggu ini?" rows="3"></textarea>
+  </div>
+  <div class="panel-section">
+    <div class="panel-label"><span></span>Catatan Mingguan</div>
+    <textarea class="panel-input" id="weekNotes" placeholder="Catatan, ide, pengingat..." rows="3"></textarea>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="week-grid" id="weekGrid"></div>
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle">Tambah Tugas</div>
+    <div class="form-group">
+      <label class="form-label">Nama Tugas *</label>
+      <input class="form-input" id="taskTitle" placeholder="Apa yang akan dikerjakan?" autocomplete="off">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Kategori</label>
+        <select class="form-input cat-select" id="taskCat">
+          <option value="work">💼 Pekerjaan</option>
+          <option value="personal">🏠 Pribadi</option>
+          <option value="health">💪 Kesehatan</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Prioritas</label>
+        <select class="form-input prio-select" id="taskPrio">
+          <option value="low">● Rendah</option>
+          <option value="medium" selected>● Sedang</option>
+          <option value="high">● Tinggi</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Waktu / Tenggat</label>
+      <input class="form-input" id="taskTime" type="time" placeholder="--:--">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal()">Batal</button>
+      <button class="btn-primary" onclick="saveTask()">Simpan Tugas</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── STATE ──
+const DAYS_ID = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+const DAYS_EN = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const MONTHS = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Ags','Sep','Okt','Nov','Des'];
+
+let currentWeekOffset = 0;
+let tasks = {};          // { 'YYYY-MM-DD': [task,...] }
+let weekMeta = {};       // { 'weekKey': { focus, notes } }
+let draggedTask = null;
+let draggedFromDay = null;
+let editingTaskId = null;
+let editingDay = null;
+let addingDay = null;
+
+// ── HELPERS ──
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+
+function getWeekStart(offset = 0) {
+  const now = new Date();
+  now.setDate(now.getDate() + offset * 7);
+  const day = now.getDay(); // 0=Sun
+  const diff = (day === 0) ? -6 : 1 - day;
+  const mon = new Date(now);
+  mon.setDate(now.getDate() + diff);
+  mon.setHours(0,0,0,0);
+  return mon;
+}
+
+function getWeekDates(offset = 0) {
+  const mon = getWeekStart(offset);
+  return Array.from({length:7}, (_,i) => {
+    const d = new Date(mon);
+    d.setDate(mon.getDate() + i);
+    return d;
+  });
+}
+
+function dateKey(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function weekKey(offset) {
+  const mon = getWeekStart(offset);
+  return dateKey(mon);
+}
+
+function isToday(d) {
+  const t = new Date();
+  return d.getFullYear()===t.getFullYear() && d.getMonth()===t.getMonth() && d.getDate()===t.getDate();
+}
+
+function formatTime(t) {
+  if (!t) return '';
+  const [h,m] = t.split(':');
+  return `${h}:${m}`;
+}
+
+// ── STORAGE ──
+function save() {
+  localStorage.setItem('wplanner_tasks', JSON.stringify(tasks));
+  localStorage.setItem('wplanner_meta', JSON.stringify(weekMeta));
+  localStorage.setItem('wplanner_theme', document.documentElement.getAttribute('data-theme') || 'light');
+}
+
+function load() {
+  try {
+    const t = localStorage.getItem('wplanner_tasks');
+    const m = localStorage.getItem('wplanner_meta');
+    if (t) tasks = JSON.parse(t);
+    if (m) weekMeta = JSON.parse(m);
+    const theme = localStorage.getItem('wplanner_theme') || 'light';
+    setTheme(theme);
+  } catch(e) {}
+}
+
+// ── THEME ──
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('themeBtn').textContent = theme === 'dark' ? '☀️' : '🌙';
+}
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  setTheme(cur === 'dark' ? 'light' : 'dark');
+  save();
+}
+
+// ── RENDER ──
+function render() {
+  const dates = getWeekDates(currentWeekOffset);
+  const wk = weekKey(currentWeekOffset);
+  const meta = weekMeta[wk] || {};
+
+  // Week range label
+  const first = dates[0], last = dates[6];
+  document.getElementById('weekRange').textContent =
+    `${first.getDate()} ${MONTHS[first.getMonth()]} – ${last.getDate()} ${MONTHS[last.getMonth()]} ${last.getFullYear()}`;
+
+  // Top panel
+  const focusEl = document.getElementById('weekFocus');
+  const notesEl = document.getElementById('weekNotes');
+  focusEl.value = meta.focus || '';
+  notesEl.value = meta.notes || '';
+
+  // Week grid
+  const grid = document.getElementById('weekGrid');
+  grid.innerHTML = '';
+
+  dates.forEach((date, i) => {
+    const dk = dateKey(date);
+    const dayTasks = tasks[dk] || [];
+    const today = isToday(date);
+
+    const col = document.createElement('div');
+    col.className = 'day-col' + (today ? ' today' : '');
+    col.dataset.day = dk;
+
+    col.addEventListener('dragover', e => { e.preventDefault(); col.classList.add('drag-over'); });
+    col.addEventListener('dragleave', () => col.classList.remove('drag-over'));
+    col.addEventListener('drop', e => { e.preventDefault(); col.classList.remove('drag-over'); dropTask(dk); });
+
+    const completedCount = dayTasks.filter(t=>t.done).length;
+
+    col.innerHTML = `
+      <div class="day-header">
+        <div class="day-name">${DAYS_ID[i]}${today ? '<span class="today-badge">Hari Ini</span>' : ''}</div>
+        <div class="day-date">${date.getDate()} ${MONTHS[date.getMonth()]}</div>
+        ${dayTasks.length ? `<div class="day-task-count">${completedCount}/${dayTasks.length} selesai</div>` : ''}
+      </div>
+      <div class="task-list" id="list-${dk}">
+        ${dayTasks.length ? renderTasks(dayTasks, dk) : '<div class="empty-hint">Belum ada tugas<br>+ Tambah di bawah</div>'}
+      </div>
+      <button class="add-task-btn" onclick="openModal('${dk}')">＋ Tambah tugas</button>
+    `;
+    grid.appendChild(col);
+  });
+
+  // Bind drag events on task cards
+  document.querySelectorAll('.task-card[draggable]').forEach(card => {
+    card.addEventListener('dragstart', () => {
+      draggedTask = card.dataset.id;
+      draggedFromDay = card.dataset.day;
+      setTimeout(() => card.classList.add('dragging'), 0);
+    });
+    card.addEventListener('dragend', () => card.classList.remove('dragging'));
+  });
+}
+
+function renderTasks(dayTasks, dk) {
+  return dayTasks.map(task => {
+    const prioMap = { low: 'Rendah', medium: 'Sedang', high: 'Tinggi' };
+    return `
+      <div class="task-card cat-${task.cat} ${task.done ? 'completed' : ''}"
+           draggable="true"
+           data-id="${task.id}"
+           data-day="${dk}">
+        <div class="task-top">
+          <div class="task-check ${task.done ? 'checked' : ''}" onclick="toggleDone('${dk}','${task.id}')"></div>
+          <div class="task-title">${escHtml(task.title)}</div>
+          <div class="task-actions">
+            <button class="task-action-btn" onclick="editTask('${dk}','${task.id}')" title="Edit">✏️</button>
+            <button class="task-action-btn del" onclick="deleteTask('${dk}','${task.id}')" title="Hapus">🗑</button>
+          </div>
+        </div>
+        <div class="task-meta">
+          <div class="prio-dot prio-${task.prio}"></div>
+          <span class="prio-label prio-${task.prio}">${prioMap[task.prio]}</span>
+          ${task.time ? `<span class="task-time">🕐 ${formatTime(task.time)}</span>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── DRAG & DROP ──
+function dropTask(targetDay) {
+  if (!draggedTask || draggedFromDay === targetDay) return;
+
+  const fromTasks = tasks[draggedFromDay] || [];
+  const idx = fromTasks.findIndex(t => t.id === draggedTask);
+  if (idx === -1) return;
+
+  const [task] = fromTasks.splice(idx, 1);
+  tasks[draggedFromDay] = fromTasks;
+  tasks[targetDay] = tasks[targetDay] || [];
+  tasks[targetDay].push(task);
+
+  draggedTask = null;
+  draggedFromDay = null;
+  save();
+  render();
+  showToast('Tugas dipindahkan ✓');
+}
+
+// ── MODAL ──
+function openModal(dk, taskId = null) {
+  addingDay = dk;
+  editingTaskId = taskId;
+  editingDay = dk;
+
+  const modal = document.getElementById('modalOverlay');
+  document.getElementById('modalTitle').textContent = taskId ? 'Edit Tugas' : 'Tambah Tugas';
+
+  if (taskId) {
+    const task = (tasks[dk] || []).find(t => t.id === taskId);
+    if (task) {
+      document.getElementById('taskTitle').value = task.title;
+      document.getElementById('taskCat').value = task.cat;
+      document.getElementById('taskPrio').value = task.prio;
+      document.getElementById('taskTime').value = task.time || '';
+    }
+  } else {
+    document.getElementById('taskTitle').value = '';
+    document.getElementById('taskCat').value = 'work';
+    document.getElementById('taskPrio').value = 'medium';
+    document.getElementById('taskTime').value = '';
+  }
+
+  modal.classList.add('active');
+  setTimeout(() => document.getElementById('taskTitle').focus(), 100);
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay')) return;
+  document.getElementById('modalOverlay').classList.remove('active');
+  editingTaskId = null;
+}
+
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal(e);
+});
+
+// Enter to save
+document.getElementById('taskTitle').addEventListener('keydown', e => {
+  if (e.key === 'Enter') saveTask();
+  if (e.key === 'Escape') closeModal();
+});
+
+function saveTask() {
+  const title = document.getElementById('taskTitle').value.trim();
+  if (!title) { document.getElementById('taskTitle').focus(); return; }
+
+  const cat = document.getElementById('taskCat').value;
+  const prio = document.getElementById('taskPrio').value;
+  const time = document.getElementById('taskTime').value;
+
+  const dk = addingDay;
+
+  if (!tasks[dk]) tasks[dk] = [];
+
+  if (editingTaskId) {
+    const idx = tasks[dk].findIndex(t => t.id === editingTaskId);
+    if (idx !== -1) {
+      tasks[dk][idx] = { ...tasks[dk][idx], title, cat, prio, time };
+    }
+  } else {
+    tasks[dk].push({ id: uid(), title, cat, prio, time, done: false });
+  }
+
+  document.getElementById('modalOverlay').classList.remove('active');
+  editingTaskId = null;
+  save();
+  render();
+  showToast(editingTaskId ? 'Tugas diperbarui ✓' : 'Tugas ditambahkan ✓');
+}
+
+function editTask(dk, id) {
+  openModal(dk, id);
+}
+
+function deleteTask(dk, id) {
+  tasks[dk] = (tasks[dk] || []).filter(t => t.id !== id);
+  save();
+  render();
+  showToast('Tugas dihapus');
+}
+
+function toggleDone(dk, id) {
+  const task = (tasks[dk] || []).find(t => t.id === id);
+  if (task) task.done = !task.done;
+  save();
+  render();
+}
+
+// ── NAVIGATION ──
+function goWeek(offset) {
+  if (offset === 0) { currentWeekOffset = 0; }
+  else { currentWeekOffset += offset; }
+  render();
+}
+
+// ── TOP PANEL SAVE ──
+document.getElementById('weekFocus').addEventListener('input', function() {
+  const wk = weekKey(currentWeekOffset);
+  if (!weekMeta[wk]) weekMeta[wk] = {};
+  weekMeta[wk].focus = this.value;
+  save();
+});
+
+document.getElementById('weekNotes').addEventListener('input', function() {
+  const wk = weekKey(currentWeekOffset);
+  if (!weekMeta[wk]) weekMeta[wk] = {};
+  weekMeta[wk].notes = this.value;
+  save();
+});
+
+// ── PRINT ──
+function printPlan() {
+  window.print();
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ── INIT ──
+load();
+render();
+</script>
+</body>
+</html>
